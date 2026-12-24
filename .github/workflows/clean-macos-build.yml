@@ -51,7 +51,7 @@ jobs:
           identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app_path/Contents/Info.plist")
           test "$identifier" = com.electron.frame-bench
           test -x "$app_path/Contents/MacOS/$executable"
-          lipo -verify_arch arm64 "$app_path/Contents/MacOS/$executable"
+          lipo "$app_path/Contents/MacOS/$executable" -verify_arch arm64
           mkdir -p candidate
           ditto -c -k --sequesterRsrc --keepParent "$app_path" candidate/ReelShift-macOS-arm64-test.zip
           shasum -a 256 candidate/ReelShift-macOS-arm64-test.zip > candidate/SHA256SUMS.txt
