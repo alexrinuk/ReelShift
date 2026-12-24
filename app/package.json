@@ -6,7 +6,7 @@
   "main": "main.js",
   "private": true,
   "scripts": {
-    "package:mac-arm64": "electron-packager . \"ReelShift\" --platform=darwin --arch=arm64 --out=../release --overwrite --icon=../electron.icns --app-bundle-id=com.electron.frame-bench"
+    "package:mac-arm64": "node ../scripts/package-local-macos.cjs"
   },
   "devDependencies": {
     "electron": "44.4.3",

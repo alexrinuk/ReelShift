@@ -36,7 +36,15 @@ The manifest includes an existing Apple Silicon packaging script:
 npm run package:mac-arm64
 ```
 
-The candidate bundle should be placed under `release/`; inspect and test it before deployment. These build/run commands are derived from the imported package metadata; a clean installation, launch and package build have **not yet been tested**. The currently installed app shares its data profile with development builds, so back up or isolate that profile before launching a test build.
+For personal installation, run this from the repository root instead:
+
+```bash
+bash scripts/build-local-macos.sh
+```
+
+This performs a clean locked dependency install, packages a new Apple Silicon app, ad-hoc signs the nested code and outer bundle, and verifies the complete signature. The packaging command uses macOS `ditto` for the Electron ZIP extraction after verifying the ZIP against the pinned Electron package’s SHA256 checksum. This addresses a silent early exit in the older JavaScript extractor observed on the owner's Mac. The app built with this native extractor workaround passed strict signature verification and the owner confirmed it launched successfully. A subsequent clean run of the integrated build script also reported `Verified local candidate` without manual commands. Export and AI feature testing remain pending. Move the resulting `release/ReelShift-darwin-arm64/ReelShift.app` to Applications only after the checks pass. The script never deletes or replaces an installed app or its profile. To reset the app profile, quit ReelShift and move `~/Library/Application Support/Frame Bench` to Trash using Finder only if its data is disposable.
+
+The GitHub Actions ZIP is for development validation only; an ad-hoc signature is not notarization and does not establish Developer ID trust for an internet download. Do not remove quarantine or disable Gatekeeper. Public/downloadable distribution requires Developer ID signing and Apple notarization. The owner's locally built app launched successfully; export and generation tests remain pending.
 
 FFmpeg is intentionally not committed as a binary. The app checks `app/bin/ffmpeg`, `/opt/homebrew/bin/ffmpeg`, and `/usr/local/bin/ffmpeg`. For packaging a self-contained build on the owner's machine, the existing compatible executable may be copied locally from the installed app to `app/bin/ffmpeg`; review licensing and signing before redistributing.
 
