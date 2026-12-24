@@ -1,0 +1,64 @@
+name: Clean Apple Silicon build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Check out current source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify architecture and static syntax
+        shell: bash
+        run: |
+          test "$(uname -m)" = arm64
+          node --version
+          npm --version
+          for file in app/*.js; do node --check "$file"; done
+          python3 - <<'PY'
+          import ast, pathlib, re, subprocess
+          root = pathlib.Path("app")
+          for p in (root / "python").glob("*.py"):
+              ast.parse(p.read_text(), filename=str(p))
+          s = (root / "index.html").read_text()
+          scripts = [m.group(1) for m in re.finditer(r"<script\b[^>]*>(.*?)</script\s*>", s, re.S | re.I) if m.group(1).strip()]
+          assert scripts, "No renderer scripts found"
+          for n, js in enumerate(scripts, 1):
+              subprocess.run(["node", "--check"], input=js, text=True, check=True)
+          print(f"Verified {len(scripts)} renderer scripts")
+          PY
+      - name: Install locked dependencies
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Package application
+        working-directory: app
+        run: npm run package:mac-arm64
+      - name: Inspect package and archive candidate
+        shell: bash
+        run: |
+          app_path="release/ReelShift-darwin-arm64/ReelShift.app"
+          test -d "$app_path"
+          test -f "$app_path/Contents/Info.plist"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app_path/Contents/Info.plist")
+          identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app_path/Contents/Info.plist")
+          test "$identifier" = com.electron.frame-bench
+          test -x "$app_path/Contents/MacOS/$executable"
+          lipo -verify_arch arm64 "$app_path/Contents/MacOS/$executable"
+          mkdir -p candidate
+          ditto -c -k --sequesterRsrc --keepParent "$app_path" candidate/ReelShift-macOS-arm64-test.zip
+          shasum -a 256 candidate/ReelShift-macOS-arm64-test.zip > candidate/SHA256SUMS.txt
+      - name: Upload candidate for manual testing
+        uses: actions/upload-artifact@v7
+        with:
+          name: ReelShift-macOS-arm64-test
+          path: candidate/
+          retention-days: 3
+          if-no-files-found: error
