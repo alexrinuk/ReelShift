@@ -41,6 +41,8 @@ jobs:
       - name: Package application
         working-directory: app
         run: npm run package:mac-arm64
+      - name: Sign development bundle and verify complete signature
+        run: bash scripts/sign-local-macos.sh release/ReelShift-darwin-arm64/ReelShift.app
       - name: Inspect package and archive candidate
         shell: bash
         run: |
@@ -54,8 +56,12 @@ jobs:
           lipo "$app_path/Contents/MacOS/$executable" -verify_arch arm64
           mkdir -p candidate
           ditto -c -k --sequesterRsrc --keepParent "$app_path" candidate/ReelShift-macOS-arm64-test.zip
-          shasum -a 256 candidate/ReelShift-macOS-arm64-test.zip > candidate/SHA256SUMS.txt
-      - name: Upload candidate for manual testing
+          (cd candidate && shasum -a 256 ReelShift-macOS-arm64-test.zip > SHA256SUMS.txt)
+          roundtrip=$(mktemp -d)
+          trap 'rm -rf -- "$roundtrip"' EXIT
+          ditto -x -k candidate/ReelShift-macOS-arm64-test.zip "$roundtrip"
+          codesign --verify --deep --strict --verbose=2 "$roundtrip/ReelShift.app"
+      - name: Upload ad-hoc signed development candidate (not notarized)
         uses: actions/upload-artifact@v7
         with:
           name: ReelShift-macOS-arm64-test
