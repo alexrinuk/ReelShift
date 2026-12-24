@@ -5,7 +5,8 @@
 - Identified an incomplete app bundle signature in the first CI package; the downloaded ZIP checksum matched.
 - Added local development build and nested ad-hoc signing scripts, with strict signature verification before and after archive extraction in CI.
 - Documented the difference between locally built personal-use apps and Developer ID signed/notarized downloads. No security settings or quarantine attributes are changed.
-- Live launch and feature testing remain pending.
+- Confirmed that the JavaScript extractor exited early on the owner’s Mac before a complete bundle was produced. Switching the pinned packager to macOS native ZIP extraction yielded a complete locally signed app; `codesign --verify --deep --strict` reported `valid on disk` and `satisfies its Designated Requirement`.
+- Added the verified native extraction approach to the packaging command, with explicit Electron SHA256 and output checks. The integrated script needs a clean rerun; live launch and feature testing remain pending.
 
 ## 2026-12-24 — GitHub baseline import (ReelShift 1.5.0)
 

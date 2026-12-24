@@ -3,8 +3,8 @@
 # signatures and do not make a downloaded app Gatekeeper-approved.
 set -euo pipefail
 app="${1:?Usage: bash scripts/sign-local-macos.sh path/to/ReelShift.app}"
-[[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 ]]
-[[ -f "$app/Contents/Info.plist" && -d "$app/Contents/Frameworks" ]]
+[[ "$(uname -s)" == Darwin && "$(uname -m)" == arm64 ]] || { echo "Apple Silicon Mac required." >&2; exit 1; }
+[[ -f "$app/Contents/Info.plist" && -d "$app/Contents/Frameworks" ]] || { echo "Incomplete application bundle: $app" >&2; exit 1; }
 identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")
 [[ "$identifier" == com.electron.frame-bench ]]
 # Sign real Mach-O files and nested bundles inside out, then the outer app.
