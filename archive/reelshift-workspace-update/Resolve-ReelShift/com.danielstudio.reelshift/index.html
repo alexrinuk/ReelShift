@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>ReelShift</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>ReelShift</h1>
+  <label for="mode">Send</label>
+  <select id="mode">
+    <option value="frame">Current frame</option>
+    <option value="clip">Current clip</option>
+    <option value="timeline">Entire timeline</option>
+    <option value="source">Original source file</option>
+  </select>
+  <p id="hint"></p>
+  <div><button id="send">Send to ReelShift</button> <button id="import">Import into Resolve</button></div>
+  <p id="status" role="status"></p>
+</main>
+<script src="renderer.js"></script>
+</html>

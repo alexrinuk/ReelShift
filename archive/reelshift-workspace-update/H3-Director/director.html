@@ -1,0 +1,94 @@
+<nav id="h3DirectorModes" aria-label="Build mode">
+  <button type="button" data-h3-mode="director" aria-pressed="true">H3 Director</button>
+  <button type="button" data-h3-mode="classic" aria-pressed="false">Classic Builder</button>
+</nav>
+<section id="h3Director" aria-label="MiniMax H3 Ref2Vid Director">
+  <div class="hd-controls">
+    <header class="hd-intro">
+      <h2>Direct a continuous shot</h2>
+      <p>Assign your references, plan motion beat by beat, and copy the prompt into Draw Things.</p>
+      <div class="hd-inline">
+        <label>Starting point
+          <select id="hdPreset">
+            <option value="">Choose a preset</option>
+            <option value="static">Locked camera · subject motion</option>
+            <option value="fpv">FPV · forward reveal</option>
+            <option value="three">Start → movement guide → end</option>
+            <option value="two">Start → end frame</option>
+          </select>
+        </label>
+        <button type="button" id="hdLoadPreset">Load</button>
+        <button type="button" id="hdReset">New draft</button>
+      </div>
+    </header>
+    <section class="hd-section">
+      <div class="hd-head"><h3>References</h3><button type="button" id="hdAddRef">+ Image</button></div>
+      <p class="hd-hint">Match Picture numbers to Draw Things' Canvas/Moodboard order. Thumbnails are optional session previews; they are not sent to Draw Things or saved with the draft.</p>
+      <div id="hdRefs"></div>
+    </section>
+    <section class="hd-section">
+      <div class="hd-head"><h3>Camera director</h3></div>
+      <label>Shot / style <input id="hdStyle" data-global="style" placeholder="FPV, wide-angle, natural documentary footage"></label>
+      <fieldset class="hd-checks"><legend>Camera constraints</legend>
+        <label><input type="checkbox" data-global="lockCamera">Lock camera completely</label>
+        <label><input type="checkbox" data-global="lockLens">Fixed focal length / no optical zoom</label>
+        <label><input type="checkbox" data-global="lockHeight">Constant camera elevation</label>
+        <label><input type="checkbox" data-global="lockHorizon">Level horizon / no roll</label>
+      </fieldset>
+    </section>
+    <section class="hd-section">
+      <div class="hd-head"><h3>Motion timeline</h3><button type="button" id="hdAddBeat">+ Beat</button></div>
+      <div class="hd-metrics"><strong id="hdLength">4 s</strong><span id="hdFrameEstimate"></span>
+        <label>FPS <select data-global="fps"><option>16</option><option>24</option><option>25</option><option>30</option><option>60</option></select></label>
+      </div>
+      <div id="hdTimeline" aria-label="Timeline overview"></div>
+      <p class="hd-hint">Beats are contiguous parts of one shot; their lengths determine the requested duration.</p>
+      <div id="hdBeats"></div>
+    </section>
+    <section class="hd-section">
+      <h3>Preservation</h3>
+      <p class="hd-hint">Choose only what should stay unchanged while the planned motion happens.</p>
+      <fieldset class="hd-checks"><legend class="hd-sr">Preserve</legend>
+        <label><input type="checkbox" data-preserve="Identity and facial features">Identity / face</label>
+        <label><input type="checkbox" data-preserve="Wardrobe and accessories">Wardrobe</label>
+        <label><input type="checkbox" data-preserve="Body proportions and anatomy">Anatomy</label>
+        <label><input type="checkbox" data-preserve="Environment geometry and layout">Environment / layout</label>
+        <label><input type="checkbox" data-preserve="Natural lighting and color">Lighting / color</label>
+        <label><input type="checkbox" data-preserve="Existing objects and their appearance">Existing objects</label>
+      </fieldset>
+      <label>Additional preservation / adjustments
+        <textarea data-global="preservation" rows="2" placeholder="e.g. No changes to the architecture or clothing; smoke moves naturally."></textarea>
+      </label>
+      <label>Sound direction (optional)
+        <input data-global="sound" placeholder="No music; only footsteps and room ambience.">
+      </label>
+    </section>
+  </div>
+  <div class="hd-preview">
+    <div class="hd-head"><h2>Live prompt</h2><label class="hd-format">Format
+      <select data-global="format"><option value="text">Natural text</option><option value="full">H3 full reference</option></select></label></div>
+    <div id="hdChecks" aria-live="polite"></div>
+    <textarea id="hdOutput" readonly aria-label="Generated Draw Things prompt" spellcheck="false" placeholder="Add a reference and describe the first beat."></textarea>
+    <div class="hd-actions">
+      <button type="button" class="primary" id="hdCopy" disabled>Copy prompt</button>
+      <button type="button" id="hdSaveTemplate" disabled>Save as template</button>
+      <span id="hdStatus" role="status"></span>
+    </div>
+    <p class="hd-hint">Prompt guidance only. Set the actual duration, frames and references in Draw Things; the model may not follow every constraint.</p>
+    <details id="hdFeedback">
+      <summary>Generation feedback &amp; history <span id="hdRunCount"></span></summary>
+      <div class="hd-feedback">
+        <label>Outcome <select id="hdOutcome"><option>Not evaluated</option><option>Successful</option><option>Needs work</option></select></label>
+        <div id="hdTags" class="hd-checks"></div>
+        <div id="hdSuggestions"></div>
+        <button type="button" id="hdApplyFixes" disabled>Apply suggested prompt fixes</button>
+        <p class="hd-hint">Save the run before applying fixes, so history records the exact prompt you tested.</p>
+        <label>Notes <textarea id="hdRunNotes" rows="2" placeholder="What worked? What went wrong?"></textarea></label>
+        <label>Optional result video (stored locally, up to 100 MB)<input id="hdVideo" type="file" accept="video/*,.mov,.mp4,.webm"></label>
+        <div class="hd-actions"><button id="hdRecord" type="button" disabled>Save run</button><button type="button" id="hdExport">Export history (JSON)</button></div>
+        <div id="hdHistory"></div>
+        <video id="hdResultPlayer" controls preload="metadata" hidden></video>
+      </div>
+    </details>
+  </div>
+</section>

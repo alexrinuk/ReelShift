@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BlackmagicDesign>
+  <Plugin>
+    <Id>com.danielstudio.reelshift</Id>
+    <Name>ReelShift</Name>
+    <Version>1.0</Version>
+    <Description>Send source media to ReelShift and import finished clips.</Description>
+    <FilePath>main.js</FilePath>
+  </Plugin>
+</BlackmagicDesign>

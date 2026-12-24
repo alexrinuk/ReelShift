@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font: 15px system-ui, sans-serif; color: #f2eef7; background: #18151f; }
+main { padding: 24px; }
+h1 { margin: 0; font-size: 26px; }
+p { line-height: 1.5; }
+button { padding: 10px 13px; font: inherit; border-radius: 6px; border: 1px solid #766589; cursor: pointer; }
+#send { background: #e3c7ff; color: #211331; }
+button:disabled { opacity: .6; cursor: wait; }
+#status { color: #dfcfed; }
+select { margin: 16px 0 0 8px; padding: 7px; font: inherit; }

@@ -1,0 +1,41 @@
+/* H3 Director contextual prompt examples. The base split Build layout stays intact. */
+#h3Director .hd-help-toolbar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:5px 0}
+#h3Director .hd-help-toolbar .hd-help-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);font-weight:650;white-space:nowrap}
+#h3Director .hd-help-intro{font-size:11px;color:var(--dim);line-height:1.4}
+#h3Director .hd-help-field{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#h3Director .hd-help-field>label{min-width:0;overflow-wrap:anywhere}
+#h3Director .hd-help-field:not(.hd-help-check):not(.hd-help-compact)>label{padding-right:23px}
+#h3Director .hd-help-field:not(.hd-help-check):not(.hd-help-compact)>label>input,
+#h3Director .hd-help-field:not(.hd-help-check):not(.hd-help-compact)>label>select,
+#h3Director .hd-help-field:not(.hd-help-check):not(.hd-help-compact)>label>textarea{width:calc(100% + 23px);max-width:none}
+#h3Director .hd-help-field .hd-help-trigger{position:absolute;right:0;top:-1px;display:grid;place-items:center;width:19px;height:19px;min-width:19px;min-height:19px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--dim);font-size:11px;font-weight:700;line-height:1;opacity:.95}
+#h3Director .hd-help-field .hd-help-trigger:hover,#h3Director .hd-help-field .hd-help-trigger[aria-expanded=true],#h3Director .hd-help-field .hd-help-trigger:focus-visible{border-color:var(--amber);color:var(--text);opacity:1}
+#h3Director .hd-help-field .hd-help-example{grid-column:1/-1;background:var(--bg);border-left:2px solid var(--amber);border-radius:3px;color:var(--dim);font-size:11px;line-height:1.44;padding:5px 7px;overflow-wrap:anywhere}
+#h3Director .hd-help-check,#h3Director .hd-help-compact{display:grid;grid-template-columns:minmax(0,1fr) 19px;align-items:center;gap:4px}
+#h3Director .hd-help-check .hd-help-trigger,#h3Director .hd-help-compact .hd-help-trigger{position:static}
+#h3Director .hd-help-check>label{display:flex;align-items:center}
+#h3Director .hd-help-check .hd-help-example{max-width:340px}
+#h3Director .hd-help-compact>label{display:flex;align-items:center;white-space:nowrap}
+#h3Director .hd-inline>.hd-help-field{flex:1;min-width:140px}
+#h3Director .hd-inline>.hd-help-field>label{min-width:0}
+#h3Director .hd-metrics>.hd-help-field{margin-left:auto}
+#h3Director .hd-metrics>.hd-help-field>label{margin-left:0}
+#h3Director .hd-preview .hd-help-example{background:var(--bg)}
+#hdHelpPopover[hidden]{display:none!important}
+#hdHelpPopover{position:fixed;z-index:2147483000;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:13px;background:var(--panel,#1e222a);color:var(--text,#e9eaf0);border:1px solid var(--line,#48515f);border-radius:10px;box-shadow:0 9px 28px rgba(0,0,0,.35);font:12px/1.5 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+#hdHelpPopover *{box-sizing:border-box}
+#hdHelpPopover .hd-help-popover-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}
+#hdHelpPopover .hd-help-title{font-size:14px;font-weight:750}
+#hdHelpPopover .hd-help-close{border:1px solid var(--line,#48515f);background:var(--bg,#171922);color:var(--text,#e9eaf0);font:18px/1 system-ui,sans-serif;width:25px;height:25px;padding:0;border-radius:5px;cursor:pointer}
+#hdHelpPopover .hd-help-close:focus-visible,#hdHelpPopover summary:focus-visible{outline:2px solid var(--amber,#eabb6b);outline-offset:2px}
+#hdHelpPopover .hd-help-option-title{display:block;color:var(--text,#e9eaf0);font-size:12px;font-weight:700;margin:0 0 4px}
+#hdHelpPopover p{font-size:12px;color:inherit;line-height:1.5;margin:0;overflow-wrap:anywhere}
+#hdHelpPopover .hd-help-meaning{color:var(--dim,#adb4c3);margin-bottom:7px}
+#hdHelpPopover .hd-help-sample{background:var(--bg,#171922);border-left:2px solid var(--amber,#eabb6b);border-radius:4px;padding:8px 9px}
+#hdHelpPopover .hd-help-sample-label{display:block;color:var(--dim,#adb4c3);font-size:10px;font-weight:700;letter-spacing:.015em;margin-bottom:3px}
+#hdHelpPopover .hd-help-sample-text{white-space:pre-wrap}
+#hdHelpPopover .hd-help-disabled{margin-top:7px;color:var(--dim,#adb4c3);font-size:11px}
+#hdHelpPopover details{margin-top:11px;border-top:1px solid var(--line,#48515f);padding-top:8px}
+#hdHelpPopover summary{cursor:pointer;color:var(--text,#e9eaf0);font-weight:650;font-size:12px}
+#hdHelpPopover .hd-help-other-list{margin-top:8px;display:grid;gap:11px}
+#hdHelpPopover .hd-help-other-list .hd-help-entry+.hd-help-entry{padding-top:9px;border-top:1px solid var(--line,#48515f)}
